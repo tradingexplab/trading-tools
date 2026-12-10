@@ -20,7 +20,7 @@ Every Friday close, sell a call and a put at the expected weekly move, buy prote
 
 \*Drawdown is measured against a start capital of ₹1,72,353, the largest single-trade margin in the test. With twice that capital the Run 1 drawdown is smaller. One week (2020-02-28) was skipped for zero volume in the option prices.
 
-Full numbers are in [`results/summary.txt`](results/summary.txt). Every trade is in `results/trades_run0.csv`, `trades_run1.csv` and `trades_run3.csv`.
+The `results/` folder is not stored in this repository. Running `backtest.py` creates it, with `summary.txt` and one trade file per run (`trades_run0.csv`, `trades_run1.csv`, `trades_run3.csv`).
 
 ## What is assumed, and what is not
 
@@ -35,7 +35,7 @@ Full numbers are in [`results/summary.txt`](results/summary.txt). Every trade is
 ```
 pip install -r requirements.txt
 python download_data.py     # fetches NSE data and caches it in ./data (rate-limited, so it takes a while)
-python backtest.py          # writes ./results
+python backtest.py          # creates ./results (summary and trade files)
 ```
 
 `download_data.py` needs network access. `backtest.py` reads only the cached data.
